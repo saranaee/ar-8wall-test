@@ -231,12 +231,40 @@
 
                         const xrScene = XR8.Threejs.xrScene();
                         scene = xrScene.scene;
+                  
+                        const renderer = xrScene.renderer;
 
-                        const ambientLight = new THREE.AmbientLight(0xffffff, 1.5);
+                        renderer.shadowMap.enabled = true;
+                        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+                        const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
                         scene.add(ambientLight);
 
+                        const hemisphereLight = new THREE.HemisphereLight(
+                                0xddeeff,
+                                0x554433,
+                                0.5
+                        );
+                        scene.add(hemisphereLight);
+
                         const directionalLight = new THREE.DirectionalLight(0xffffff, 2);
-                        directionalLight.position.set(2, 4, 3);
+                        directionalLight.position.set(-2, 5, 3);
+
+                        directionalLight.castShadow = true;
+
+                        directionalLight.shadow.mapSize.width = 1024;
+                        directionalLight.shadow.mapSize.height = 1024;
+
+                        directionalLight.shadow.camera.near = 0.1;
+                        directionalLight.shadow.camera.far = 15;
+
+                        directionalLight.shadow.camera.left = -2;
+                        directionalLight.shadow.camera.right = 2;
+                        directionalLight.shadow.camera.top = 2;
+                        directionalLight.shadow.camera.bottom = -2;
+
+                        directionalLight.shadow.bias = -0.0001;
+
                         scene.add(directionalLight);
 
                         loader.load(
@@ -248,6 +276,17 @@
                                         targetRoot = new THREE.Group();
 
                                         model = gltf.scene;
+
+                                        model.traverse((object) => {
+
+                                                if (object.isMesh) {
+
+                                                        object.castShadow = true;
+                                                        object.receiveShadow = true;
+
+                                                }
+
+                                        });
 
                                         const box = new THREE.Box3().setFromObject(model);
                                         const size = box.getSize(new THREE.Vector3());
