@@ -202,6 +202,8 @@
 
         targetRoot.scale.setScalar(detail.scale);
 
+        model.visible = true;
+
         targetRoot.visible = true;
 
         status.textContent = "Image target detected";
@@ -209,11 +211,11 @@
 
     const targetLost = () => {
 
-        if (model) {
-                model.visible = false;
-        }
+            if (targetRoot) {
+                    targetRoot.visible = false;
+            }
 
-        status.textContent = "Searching for target...";
+            status.textContent = "Searching for target...";
     };
 
     
