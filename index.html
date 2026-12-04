@@ -243,36 +243,19 @@
 
                                 (gltf) => {
 
-                                        targetRoot = new THREE.Group();
-
                                         model = gltf.scene;
 
-                                        const box = new THREE.Box3().setFromObject(model);
-                                        const size = box.getSize(new THREE.Vector3());
-
-                                        const targetWidth = 0.7;
-
-                                        modelScaleFactor = targetWidth / size.y;
-
-                                        modelBottomOffset = -box.min.y * modelScaleFactor;
-
-                                        model.scale.setScalar(modelScaleFactor);
-
-                                        model.rotation.x = Math.PI / 2;
-
-                                        model.position.z = modelBottomOffset;
-
-                                        targetRoot.add(model);
-
-                                        scene.add(targetRoot);
-
-                                        targetRoot.visible = false;
+                                        modelBaseScale.copy(model.scale);
 
                                         mixer = new THREE.AnimationMixer(model);
 
                                         gltf.animations.forEach((clip) => {
                                                 mixer.clipAction(clip).play();
                                         });
+
+                                        model.visible = false;
+
+                                        scene.add(model);
 
                                         status.textContent = "Model loaded. Scan the target.";
 
