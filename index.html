@@ -291,7 +291,7 @@
                                         const box = new THREE.Box3().setFromObject(model);
                                         const size = box.getSize(new THREE.Vector3());
 
-                                        const targetWidth = 0.9;
+                                        const targetWidth = 1.2;
 
                                         modelScaleFactor = targetWidth / size.y;
 
@@ -301,7 +301,7 @@
 
                                         model.rotation.x = 0;
 
-                                        model.position.z = modelBottomOffset - 0.09;
+                                        model.position.z = modelBottomOffset - 0.19;
                                   
                                         targetRoot.add(model);
 
