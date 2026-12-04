@@ -182,29 +182,29 @@
 
     let modelScaleFactor = 1;
     let modelBottomOffset = 0;
-    
+        
     const updateTarget = ({ detail }) => {
 
-        if (!targetRoot) return;
+            if (!model) return;
 
-        targetRoot.position.set(
-                detail.position.x,
-                detail.position.y,
-                detail.position.z
-        );
+            model.position.set(
+                    detail.position.x,
+                    detail.position.y,
+                    detail.position.z
+            );
 
-        targetRoot.quaternion.set(
-                detail.rotation.x,
-                detail.rotation.y,
-                detail.rotation.z,
-                detail.rotation.w
-        );
+            model.quaternion.set(
+                    detail.rotation.x,
+                    detail.rotation.y,
+                    detail.rotation.z,
+                    detail.rotation.w
+            );
 
-        targetRoot.scale.setScalar(detail.scale);
+            model.scale.copy(modelBaseScale).multiplyScalar(detail.scale);
 
-        targetRoot.visible = true;
+            model.visible = true;
 
-        status.textContent = "Image target detected";
+            status.textContent = "Image target detected";
     };
 
     const targetLost = () => {
